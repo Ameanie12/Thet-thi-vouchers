@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Vouchers 💖</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      text-align: center;
+      padding: 30px;
+      color: #333;
+    }
+
+    h1 {
+      color: #fff;
+    }
+
+    .voucher {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px auto;
+      width: 300px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff6f91;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #ff3f6c;
+    }
+  </style>
+</head>
+<body>
+
+<h1>💖 Choose Your Love Voucher 💖</h1>
+
+<div class="voucher">
+  <h3>💖 Voucher 1</h3>
+  <p>💆‍♀️ 30-Minute Massage<br>
+  A soft, relaxing massage just for you…<br>
+  made with love, care, and warm hands 🫶<br>
+  💕 From your girlfriend, who loves you lots</p>
+  <button onclick="sendEmail('30-Minute Massage')">Choose 💖</button>
+</div>
+
+<div class="voucher">
+  <h3>💖 Voucher 2</h3>
+  <p>🍳 Cook Anything You Want (1 Week)<br>
+  Your personal chef is ready 👩‍🍳<br>
+  Tell me anything you crave, and I’ll cook it all week 🍝🍜🍳<br>
+  💕 Made with love (and maybe chaos)</p>
+  <button onclick="sendEmail('Cook for 1 Week')">Choose 💖</button>
+</div>
+
+<div class="voucher">
+  <h3>💖 Voucher 3</h3>
+  <p>😘 100 Sweet Kisses<br>
+  Redeem anytime 😚<br>
+  💕 Because I can’t stop loving you</p>
+  <button onclick="sendEmail('100 Sweet Kisses')">Choose 💖</button>
+</div>
+
+<div class="voucher">
+  <h3>💖 Voucher 4</h3>
+  <p>💋 100 Bonus Kisses<br>
+  Extra kisses just because 💕<br>
+  💖 You deserve more</p>
+  <button onclick="sendEmail('100 Bonus Kisses')">Choose 💖</button>
+</div>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+  (function(){
+    emailjs.init("YOUR_PUBLIC_KEY");
+  })();
+
+  function sendEmail(voucher) {
+    emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+      message: "Voucher selected: " + voucher,
+      to_email: "audrey.calista25@gmail.com"
+    }).then(function(response) {
+      alert("Sent with love 💖");
+    }, function(error) {
+      alert("Oops, something went wrong 😢");
+    });
+  }
+</script>
+
+</body>
+</html>
